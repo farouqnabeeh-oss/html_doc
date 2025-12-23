@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>دليل HTML الشامل - بالعامية (مستند إلى MDN و W3Schools) | Eng:Farouq Nabeeh</title>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+          :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.7;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sources {
+            background-color: rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .sources i {
+            margin-left: 8px;
+            color: var(--light);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            padding: 0 10px;
+        }
+        
+        .nav-tab {
+            padding: 12px 24px;
+            background-color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            color: var(--primary);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .nav-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+        
+        .nav-tab.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 1rem;
+            padding-right: 10px;
+            border-right: 4px solid var(--accent);
+        }
+        
+        .tag-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-right: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .tag-card:hover {
+            transform: translateX(-5px);
+        }
+        
+        .tag-name {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .tag-description {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .tag-example {
+            background-color: #2c3e50;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin-top: 10px;
+            border-right: 4px solid var(--accent);
+        }
+        
+        .tag-usage {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-right: 4px solid var(--secondary);
+        }
+        
+        .tag-usage-title {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+         .tag-count {
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .note-box {
+            background-color: #fff8e1;
+            border-right: 5px solid var(--warning);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .note-title {
+            font-weight: bold;
+            color: #e67e22;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            transition: border 0.3s;
+        }
+        
+        .search-box:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .tag-card {
+                padding: 1rem;
+            }
+        }
+        
+        .counter {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+    </head>
+    <body>
+      <header>
+        <div class="container">
+            <h1><i class="fas fa-code"></i> الدليل الشامل لعناصر HTML</h1>
+            <p style="color: rgba(40, 210, 196, 0.5);text-shadow:1px 1px 4px rgba(58, 154, 77, 0.505);font-size: 1.7rem;font-weight: 700;letter-spacing: 4px;margin-bottom: 1rem">م: فاروق محمد نبيه</p>
+            <div class="sources">
+                <i class="fas fa-check-circle"></i> جميع المعلومات مأخوذة من MDN و W3Schools
+            </div>
+        </div>
+    </header>
+
+        <div class="container">
+        <input type="text" class="search-box" id="searchBox" placeholder="ابحث عن عنصر معين...">
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="basic">العناصر الأساسية</div>
+            <div class="nav-tab" data-tab="text">نصوص وتنسيق</div>
+            <div class="nav-tab" data-tab="media">وسائط متعددة</div>
+            <div class="nav-tab" data-tab="forms">النماذج والإدخال</div>
+            <div class="nav-tab" data-tab="semantic">العناصر الدلالية</div>
+            <div class="nav-tab" data-tab="advanced">متقدمة وجدولية</div>
+            <div class="nav-tab" data-tab="missing">عناصر إضافية <span class="tag-count">10+</span></div>
+        </div>
+
+            <!-- العناصر الأساسية -->
+            <section id="basic" class="content-section active">
+                <h2><i class="fas fa-cubes"></i> العناصر الأساسية <span
+                        class="counter">7</span></h2>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;html&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> ده العنصر الأساسي اللي بيحط
+                        فيه كل حاجة موجودة في صفحة الويب لازم كل صفحة تبتدي
+                        وتخلص بيه
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يحتوي على جميع عناصر HTML الأخرى، وهو الجذر الرئيسي
+                        للمستند.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;!DOCTYPE html&gt;
+
+                        &lt;html lang="ar"&gt;
+
+                        &lt;head&gt;
+
+                        &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+
+                        &lt;/head&gt;
+
+                        &lt;body&gt;
+                        محتوى الصفحة
+                        &lt;/body&gt;
+
+                        &lt;/html&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;head&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> ده الجزء اللي بتحط فيه
+                        معلومات عن الصفحة مش بتيظهر للمستخدم، زي العنوان
+                        والميتادات والأكواد CSS وJS.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يحتوي على معلومات تعريفية عن المستند وروابط للموارد
+                        الخارجية.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;head&gt;
+
+                        &lt;meta charset="UTF-8"&gt;
+
+                        &lt;title&gt;موقعي&lt;/title&gt;
+
+                        &lt;link rel="stylesheet" href="style.css"&gt;
+
+                        &lt;/head&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;body&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> ده المكان اللي بتحط فيه كل
+                        المحتوى اللي هيظهر للمستخدم - النصوص، الصور، الفيديوهات،
+                        الخ.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل محتوى مستند HTML، كل ما يظهر في المتصفح موجود داخل
+                        هذا العنصر.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;body&gt;
+
+                        &lt;h1&gt;مرحبا بالعالم&lt;/h1&gt;
+
+                        &lt;p&gt;أهلا وسهلا بكم في موقعي&lt;/p&gt;
+
+                        &lt;img src="صورة.jpg" alt="وصف الصورة"&gt;
+
+                        &lt;/body&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;div&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> حاوية عامة بتقدر تحط فيها أي
+                        حاجة علشان تقسم الصفحة أو تعمل تنسيقات معينة لمجموعة
+                        عناصر.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يستخدم كحاوية عامة لمجموعة عناصر، غالباً ما يستخدم مع
+                        CSS للتحكم بالتخطيط.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;div class="container"&gt;
+                        &lt;h2&gt;عنوان&lt;/h2&gt;
+                        &lt;p&gt;محتوى النص هنا&lt;/p&gt;
+                        &lt;/div&gt;
+
+                        &lt;div id="header"&gt;رأس الصفحة&lt;/div&gt;
+                        &lt;div id="content"&gt;المحتوى الرئيسي&lt;/div&gt;
+                        &lt;div id="footer"&gt;تذييل الصفحة&lt;/div&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;span&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> حاوية صغيرة للنصوص أو أجزاء
+                        من النص، بتستخدم عشان تعمل تنسيق أو تعامل مع جزء معين من
+                        الكلام.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يستخدم لتجميع النص أو العناصر المضمنة لتطبيق أنماط CSS
+                        عليها.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذا النص يحتوي على &lt;span style="color: red;"&gt;كلمة حمراء&lt;/span&gt; في المنتصف&lt;/p&gt;
+
+                        &lt;p&gt;السعر: &lt;span class="price"&gt;50&lt;/span&gt; دولار&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;a&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الرابط أو الهايبرلينك، اللي
+                        بيوصلك لصفحة تانية أو مكان تاني في نفس الصفحة لما تضغط
+                        عليه.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        ينشئ رابطاً تشعبياً إلى صفحات ويب أخرى أو مواقع داخل نفس
+                        الصفحة أو عناوين بريد إلكتروني.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <Pre>
+                        &lt;a href="https://www.google.com"&gt;اذهب إلى جوجل&lt;/a&gt;
+
+                        &lt;a href="about.html"&gt;من نحن&lt;/a&gt;
+
+                        &lt;a href="#section2"&gt;انتقل للقسم الثاني&lt;/a&gt;
+
+                        &lt;a href="tel:05999999"&gt;اتصل على&lt;/a&gt;
+
+                        &lt;a href="mailto:example@email.com"&gt;أرسل بريد&lt;/a&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;br&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> سطر جديد أو "إنت قلّ سطر" -
+                        بيخلي النص يبدأ من سطر جديد من غير ما تحط فقرات.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يدرج فاصل أسطر في النص (نهاية السطر)، عنصر فارغ لا يحتاج
+                        علامة إغلاق.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <Pre>
+                        &lt;p&gt;هذا هو السطر الأول&lt;br&gt;
+                        وهذا هو السطر الثاني&lt;br&gt;
+                        وهذا هو السطر الثالث
+                        عنوان الشارع&lt;br&gt;
+                        المدينة&lt;br&gt;
+                        الدولة&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+            </section>
+            <!-- نصوص وتنسيق -->
+            <section id="text" class="content-section">
+                <h2><i class="fas fa-font"></i> نصوص وتنسيق <span
+                        class="counter">13</span></h2>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;h1&gt; إلى &lt;h6&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> العناوين من الأكبر (h1)
+                        للأصغر (h6) h1 بيكون العنوان الرئيسي للصفحة، وكل ما
+                        نزلت رقم يبقى العنوان أقل أهمية.
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        تمثل عناوين بتدرج في الأهمية، h1 هو الأكثر أهمية ويجب أن
+                        يكون واحداً فقط في الصفحة.
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;h1&gt;العنوان الرئيسي للصفحة&lt;/h1&gt;
+                        &lt;h2&gt;عنوان قسم رئيسي&lt;/h2&gt;
+                        &lt;h3&gt;عنوان فرعي&lt;/h3&gt;
+                        &lt;h4&gt;عنوان أصغر&lt;/h4&gt;
+                        &lt;h5&gt;عنوان ثانوي&lt;/h5&gt;
+                        &lt;h6&gt;عنوان صغير جدا&lt;/h6&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;p&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الفقرة - بتستخدم عشان تحط أي
+                        نص عادي في الصفحة. لما تحط نص طويل، بيبقى منظم في فقرات
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل فقرة نصية، يضيف تباعداً تلقائياً قبل وبعد النص
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذه فقرة نصية عادية تحتوي على بعض الكلمات والنصوص&lt;/p&gt;
+                        &lt;p&gt;وهذه فقرة أخرى منفصلة عن الفقرة الأولى.&lt;/p&gt;
+                        &lt;p&gt;لوريم إيبسوم دولور سيت أميت، كونسيكتيتور أديبيسسينغ إليت&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;strong&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص المهم - بيظهر النص بخط
+                        عريض، وبرضه بيقول للمحركات إن النص ده مهم
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يشير إلى نص ذي أهمية عالية، عادةً ما يعرض بخط عريض
+                    </div>
+                    <div  dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذا نص &lt;strong&gt;مهم جدا&lt;/strong&gt; يجب الانتباه إليه&lt;/p&gt;
+                        &lt;p&gt;&lt;strong&gt;تحذير:&lt;/strong&gt; هذا الإجراء لا يمكن التراجع عنه&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                    <div class="tag-card">
+                    <div class="tag-name">&lt;b&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص العريض - مجرد تنسيق
+                        علشان النص يظهر بخط عريض، من غير ما يعني إنه مهم
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يجعل النص عريضاً دون إعطائه أهمية دلالية
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذا نص &lt;b&gt;عريض&lt;/b&gt;لكنه ليس مهماً بالضرورة&lt;/p&gt;
+                        &lt;p&gt;الكلمة الأولى في الجملة هي&lt;b&gt;مرحبا&lt;/b&gt;&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;em&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص المائل - بيظهر النص
+                        بميلان، وبيشير إن فيه تركيز أو تأكيد على الكلمة
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يشير إلى نص مشدد، عادةً ما يعرض بخط مائل
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذا&lt;em&gt;مهم&lt;/em&gt;حقا&lt;/p&gt;
+                        &lt;p&gt;هل&lt;em&gt;حقا&lt;/em&gt;تريد حذف هذا الملف؟&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;i&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص المائل - مجرد تنسيق
+                        علشان النص يظهر بميلان، مش معناه إنه مؤكد أو مهم
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يجعل النص مائلاً دون إعطائه أهمية دلالية، يستخدم للكلمات
+                        الأجنبية أو المصطلحات التقنية
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;كلمة &lt;i&gt;bonjour&lt;/i&gt; تعني مرحباً بالفرنسية&lt;/p&gt;
+                        &lt;p&gt;الاسم العلمي للإنسان هو &lt;i&gt;Homo sapiens&lt;/i&gt;&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;u&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص المسطر - بيظهر النص بخط
+                        تحتاني، عشان يلفت الانتباه أو يشير إن فيه خطأ إملائي
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يضيف خطاً تحت النص، يستخدم للدلالة على خطأ إملائي أو
+                        للتأكيد
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذه كلمة &lt;u&gt;مسطرة&lt;/u&gt;&lt;/p&gt;
+                        &lt;p&gt;كلمة &lt;u&gt;معجبننيش&lt;/u&gt; مكتوبة بشكل خاطئ&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;mark&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> التظليل - بيظهر النص بلون
+                        فاتح خلفه، زي ما بتكون تظلل كلمة بقلم التظليل
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يميز نصاً بتمييز مرئي (مثل قلم التحديد)
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذا نص فيه كلمة &lt;mark&gt;مظللة&lt;/mark&gt; لجذب الانتباه&lt;/p&gt;
+                        &lt;p&gt;ابحث عن &lt;mark&gt;كلمة السر&lt;/mark&gt; في النص التالي&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;small&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص الصغير - بيخلي النص أصغر
+                        من الحجم العادي، عشان تعمل حاجات زي الحواشي أو الملاحظات
+                        الصغيرة
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يجعل النص أصغر حجماً، يستخدم للنصوص الثانوية أو
+                        الملاحظات
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;هذا نص عادي &lt;small&gt;وهذا نص صغير&lt;/small&gt;&lt;/p&gt;
+                        &lt;p&gt;السعر: 100 ريال &lt;small&gt;شامل الضريبة&lt;/small&gt;&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;sup&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص المرتفع - بيخلي النص
+                        يظهر أعلى من السطر العادي، زي الأسس في الرياضيات (x²) أو
+                        علامات النجمة (*)
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرض النص كحرف مرتفع (فوق السطر)، يستخدم للأسس الرياضية
+                        أو المراجع
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;المعادلة: x&lt;sup&gt;2&lt;/sup&gt;+y&lt;sup&gt;2&lt;/sup&gt;=z&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+                        &lt;p&gt;هذا نص مع مرجع&lt;sup&gt;1&lt;/sup&gt;&lt;/p&gt;
+                        &lt;p&gt;مساحة الدائرة = πr&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;sub&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النص المنخفض - بيخلي النص
+                        يظهر أسفل من السطر العادي، زي في الصيغ الكيميائية (H₂O)
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرض النص كحرف منخفض (تحت السطر)، يستخدم للصيغ
+                        الكيميائية
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;الصيغة الكيميائية للماء:H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+                        &lt;p&gt;ثاني أكسيد الكربون:CO&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;
+                        &lt;p&gt;المعادلة:C&lt;sub&gt;6&lt;/sub&gt;H&lt;sub&gt;12&lt;/sub&gt;O&lt;sub&gt;6&lt;/sub&gt;&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;q&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الاقتباس القصير - بيستخدم
+                        عشان تحط اقتباس قصير من مصدر تاني، وبيظهر بين علامتي
+                        اقتباس
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يميز اقتباساً قصيراً مضمن في النص، يضيف علامات اقتباس
+                        تلقائياً
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;p&gt;قال الكاتب: &lt;q&gt;العلم نور والجهل ظلام&lt;/q&gt;.&lt;/p&gt;
+                        &lt;p&gt;كما يقول المثل: &lt;q&gt;في الاتحاد قوة&lt;/q&gt;.&lt;/p&gt;
+                        </pre>
+                    </div>
+                </div>
+            </section>
+            <!-- وسائط متعددة -->
+            <section id="media" class="content-section">
+                <h2><i class="fas fa-photo-video"></i> وسائط متعددة <span
+                        class="counter">6</span></h2>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;img&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الصورة - بتحط بيها أي صورة في
+                        الصفحة، وبتحدد عنوانها ووصفها البديل لو الصورة ما ظهرتش
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        تضمين صور في مستند HTML، عنصر فارغ لا يحتاج علامة إغلاق
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;img src="صورة.jpg" alt="وصف الصورة" width="300" height="200"&gt;
+                        &lt;img src="logo.png" alt="شعار الموقع"&gt;
+                        &lt;img src="https://www.example.com/image.jpg" alt="صورة من الإنترنت"&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;audio&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الملف الصوتي - بتحط بيها أي
+                        صوت في الصفحة، وبتقدر تتحكم فيه وتشغله وتوقفه
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        تضمين محتوى صوتي في مستند HTML، يدعم عدة تنسيقات مثل MP3
+                        وWAV
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;audio controls&gt;
+                        &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+                        &lt;source src="audio.ogg" type="audio/ogg"&gt;
+                        متصفحك لا يدعم تشغيل الصوت
+
+                        &lt;/audio&gt;
+                        &lt;audio controls autoplay loop&gt;
+                        &lt;source src="music.mp3" type="audio/mpeg"&gt;
+                        &lt;/audio&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;video&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الفيديو - بتحط بيها أي فيديو
+                        في الصفحة، وبتقدر تتحكم فيه وتشغله وتوقفه وتحدد حجمه
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        تضمين محتوى فيديو في مستند HTML، يدعم عدة تنسيقات مثل
+                        MP4 وWebM
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;video width="320" height="240" controls&gt;
+                        &lt;source src="video.mp4" type="video/mp4"&gt;
+                        &lt;source src="video.webm" type="video/webm"&gt;
+                        متصفحك لا يدعم تشغيل الفيديو
+                        &lt;/video&gt;
+
+                        &lt;video controls autoplay muted&gt;
+                        &lt;source src="intro.mp4" type="video/mp4"&gt;
+                        &lt;/video&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;iframe&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الإطار العائم - حافظة بتقدر
+                        تحط فيها صفحة ويب تانية داخل صفحتك، زي ما تحط خريطة جوجل
+                        أو فيديو يوتيوب
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يدمج صفحة ويب أخرى داخل الصفحة الحالية، يستخدم لتضمين
+                        محتوى خارجي
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;iframe src="https://www.example.com" width="600"height="400"&gt;&lt;/iframe&gt;
+                        &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID"&gt;&lt;/iframe&gt;
+                        &lt;iframe src="https://maps.google.com/maps?q=القاهرة"&gt;&lt;/iframe&gt;
+                        </pre>
+                    </div>
+                </div>
+            </section>
+            <!-- النماذج والإدخال -->
+            <section id="forms" class="content-section">
+                <h2><i class="fas fa-edit"></i> النماذج والإدخال <span
+                        class="counter">12</span></h2>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;form&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> النموذج - الحاوية اللي بتحط
+                        فيها كل حاجات الإدخال زي الكتابة، الاختيار، الأزرار،
+                        علشان المستخدم يدخل بيانات
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يحدد نموذجاً لجمع بيانات المستخدم وإرسالها إلى الخادم
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;form action="/submit" method="POST"&gt;
+                        &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+                        &lt;input type="text" id="name" name="name"&gt;
+                        &lt;input type="submit" value="إرسال"&gt;
+                        &lt;/form&gt;
+
+                        &lt;form action="/login" method="POST"&gt;
+                        &lt;!-- حقول النموذج هنا --&gt;
+                        &lt;/form&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;input&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> حقل الإدخال - العنصر الأساسي
+                        اللي بيخلي المستخدم يدخل بيانات، وله أنواع كثيرة: كتابة،
+                        اختيار، راديو، تاريخ، إلخ
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يحدد حقل إدخال يمكن للمستخدم التفاعل معه، له أنواع
+                        متعددة حسب نوع البيانات
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;input type="text" placeholder="أدخل اسمك"&gt;
+                        &lt;input type="password" placeholder="كلمة المرور"&gt;
+                        &lt;input type="email" placeholder="البريد الإلكتروني"&gt;
+                        &lt;input type="number" min="1" max="100"&gt;
+                        &lt;input type="date"&gt;
+                        &lt;input type="checkbox" id="agree"&gt;
+                        &lt;input type="radio" name="gender" value="male"&gt;
+                        &lt;input type="file"&gt;
+                        &lt;input type="submit" value="إرسال"&gt;
+                        &lt;input type="reset" value="مسح"&gt;
+                        &lt;input type="button" value="زر عادي"&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;textarea&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> منطقة النص الطويل - حقل إدخال
+                        كبير علشان النصوص الطويلة زي التعليقات أو الرسائل
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يحدد حقل إدخال متعدد الأسطر للنصوص الطويلة
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;textarea rows="4" cols="50" placeholder="اكتب رسالتك هنا..."&gt;&lt;/textarea&gt;
+
+                        &lt;textarea name="comment" rows="5" cols="30"&gt;
+                        النص الافتراضي هنا...
+                        &lt;/textarea&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;select&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> القائمة المنسدلة - قائمة
+                        بتظهر لما تضغط عليها وبتقدر تختار منها خيار واحد أو
+                        أكتر
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يخلق قائمة منسدلة يمكن للمستخدم الاختيار من بين
+                        خياراتها
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;select name="country"&gt;
+                        &lt;option value="sa"&gt;السعودية&lt;/option&gt;
+                        &lt;option value="eg" selected&gt;مصر&lt;/option&gt;
+                        &lt;option value="ae"&gt;الإمارات&lt;/option&gt;
+                        &lt;option value="jo"&gt;الأردن&lt;/option&gt;
+                        &lt;/select&gt;
+
+                        &lt;select name="cars" multiple&gt;
+                        &lt;option value="volvo"&gt;فولفو&lt;/option&gt;
+                        &lt;option value="bmw"&gt;بي إم دبليو&lt;/option&gt;
+                        &lt;option value="audi"&gt;أودي&lt;/option&gt;
+                        &lt;/select&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;option&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> خيار في القائمة - كل عنصر في
+                        القائمة المنسدلة بيكون خيار، وبتحدد قيمة ونص لكل خيار
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرف خياراً ضمن عنصر &lt;select&gt; أو &lt;datalist&gt;
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;select&gt;
+                        &lt;option value="red"&gt;أحمر&lt;/option&gt;
+                        &lt;option value="green" selected&gt;أخضر&lt;/option&gt;
+                        &lt;option value="blue"&gt;أزرق&lt;/option&gt;
+                        &lt;/select&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;button&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الزر - بتعمل بيها أزرار في
+                        الصفحة علشان المستخدم يضغط عليها، ممكن تكون داخل الفورم
+                        أو بره
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يخلق زراً قابلاً للنقر، يمكن أن يحتوي على نصوص أو صور
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;button type="button"&gt;اضغط هنا&lt;/button&gt;
+                        &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+                        &lt;button type="reset"&gt;إعادة تعيين&lt;/button&gt;
+                        &lt;button disabled&gt;زر معطل&lt;/button&gt;
+
+                        &lt;button onclick="alert('مرحبا!')"&gt;انقر
+                        هنا&lt;/button&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;label&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> تسمية الحقل - النص اللي بيشرح
+                        للحقل إيه اللي المفروض المستخدم يدخله، وبيخلي السمة
+                        أوضح
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرف تسمية لعنصر &lt;input&gt;، مما يحسن إمكانية الوصول
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;label for="username"&gt;اسم المستخدم:&lt;/label&gt;
+                        &lt;input type="text" id="username" name="username"&gt;
+
+                        &lt;label&gt;
+                        &lt;input type="checkbox" name="agree"&gt;
+                        أوافق على الشروط والأحكام
+                        &lt;/label&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;fieldset&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> مجموعة الحقول - بتعمل بيها
+                        مجموعة من حقول الإدخال مع بعض، وبتظهر بإطار حولها علشان
+                        توضح إنهم مجموعة واحدة
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يجمع عناصر ذات صلة في نموذج داخل إطار
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;fieldset&gt;
+                        &lt;legend&gt;معلومات الاتصال&lt;/legend&gt;
+                        &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+                        &lt;input type="text" id="name"&gt;
+                        &lt;label for="email"&gt;البريد:&lt;/label&gt;
+                        &lt;input type="email" id="email"&gt;
+                        &lt;/fieldset&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;legend&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> عنوان المجموعة - العنوان اللي
+                        بيتكتب فوق مجموعة الحقول علشان يشرح إيه اللي فيها
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرف عنواناً لعنصر &lt;fieldset&gt;
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;fieldset&gt;
+                        &lt;legend&gt;معلومات الدخول&lt;/legend&gt;
+                        &lt;!-- حقول النموذج هنا --&gt;
+                        &lt;/fieldset&gt;
+
+                        &lt;fieldset&gt;
+                        &lt;legend&gt;اختر اللون المفضل&lt;/legend&gt;
+                        &lt;input type="radio" id="red" name="color"
+                        value="red"&gt;
+                        &lt;label for="red"&gt;أحمر&lt;/label&gt;&lt;br&gt;
+                        &lt;input type="radio" id="blue" name="color"
+                        value="blue"&gt;
+                        &lt;label for="blue"&gt;أزرق&lt;/label&gt;
+                        &lt;/fieldset&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;datalist&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> قائمة الاقتراحات - بتعمل بيها
+                        قائمة اقتراحات تظهر للمستخدم وهو بيكتب في حقل الإدخال
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يحدد قائمة خيارات مسبقة التعريف لعنصر &lt;input&gt;
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;input list="browsers" placeholder="اختر متصفح"&gt;
+                        &lt;datalist id="browsers"&gt;
+                        &lt;option value="Chrome"&gt;
+                        &lt;option value="Firefox"&gt;
+                        &lt;option value="Safari"&gt;
+                        &lt;option value="Edge"&gt;
+                        &lt;option value="Opera"&gt;
+                        &lt;/datalist&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;output&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> نتيجة الحساب - مكان بيظهر فيه
+                        نتيجة عملية حسابية أو معالجة بيانات، زي نتيجة جمع رقمين
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل نتيجة عملية حسابية أو إجراء مستخدم
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;form
+                        oninput="result.value=parseInt(a.value)+parseInt(b.value)"&gt;
+                        &lt;input type="number" id="a" value="10"&gt; +
+                        &lt;input type="number" id="b" value="20"&gt; =
+                        &lt;output name="result" for="a b"&gt;30&lt;/output&gt;
+                        &lt;/form&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;progress&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> شريط التقدم - بيظهر شريط
+                        بيبين نسبة إنجاز مهمة معينة، زي تحميل ملف أو إكمال
+                        خطوات
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرض مؤشر لتقدم إكمال مهمة
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;
+
+                        &lt;p&gt;تحميل الملف:&lt;/p&gt;
+                        &lt;progress id="file" value="32" max="100"&gt; 32%
+                        &lt;/progress&gt;
+                        </pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- العناصر الدلالية -->
+            <section id="semantic" class="content-section">
+                <h2><i class="fas fa-sitemap"></i> العناصر الدلالية <span
+                        class="counter">10</span></h2>
+                <div class="note-box">
+                    <div class="note-title"><i class="fas fa-lightbulb"></i>
+                        معلومة مهمة:</div>
+                    العناصر الدلالية ظهرت في HTML5 علشان تعطي معنى للمحتوى،
+                    فتساعد محركات البحث وقارئات الشاشة تفهم تركيب الصفحة بشكل
+                    أفضل
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;header&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> رأس الصفحة - الجزء اللي بيكون
+                        في فوق الصفحة وعادة بتحط فيه الشعار والعنوان والقائمة
+                        الرئيسية
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل مقدمة للمستند أو قسم، غالباً ما يحتوي على عناوين
+                        ومقدمة
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;header&gt;
+                        &lt;h1&gt;اسم الموقع&lt;/h1&gt;
+                        &lt;nav&gt;
+                        &lt;a href="#"&gt;الرئيسية&lt;/a&gt;
+                        &lt;a href="#"&gt;من نحن&lt;/a&gt;
+                        &lt;a href="#"&gt;اتصل بنا&lt;/a&gt;
+                        &lt;/nav&gt;
+                        &lt;/header&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;nav&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> القائمة التنقلية - الجزء اللي
+                        بتحط فيه روابط التنقل في الموقع علشان تروح لأقسام تانية
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل قسم التنقل في الصفحة، يحتوي على روابط لصفحات أخرى
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;nav&gt;
+                        &lt;ul&gt;
+                        &lt;li&gt;&lt;a href="#"&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#"&gt;المنتجات&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#"&gt;الخدمات&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#"&gt;اتصل بنا&lt;/a&gt;&lt;/li&gt;
+                        &lt;/ul&gt;
+                        &lt;/nav&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;main&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> المحتوى الرئيسي - الجزء
+                        الأساسي من الصفحة اللي بتحط فيه المحتوى المهم، مش
+                        التذييل أو القائمة الجانبية
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل المحتوى الرئيسي للمستند، يجب أن يكون فريداً ولا
+                        يتكرر عبر الصفحات
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;main&gt;
+                        &lt;h1&gt;عنوان المقال&lt;/h1&gt;
+                        &lt;p&gt;هذا هو المحتوى الرئيسي للمقال أو الصفحة.&lt;/p&gt;
+
+                        &lt;article&gt;
+                        &lt;h2&gt;مقال فرعي&lt;/h2&gt;
+                        &lt;p&gt;محتوى المقال الفرعي هنا.&lt;/p&gt;
+                        &lt;/article&gt;
+
+                        &lt;/main&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;article&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> المقال - جزء مستقل وقائم
+                        بذاته في الصفحة، زي مقال في مدونة أو خبر في موقع إخباري
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل محتوى مستقلاً وقابلاً للتوزيع، مثل مقال أو تدوينة
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;article&gt;
+                        &lt;h2&gt;عنوان المقال&lt;/h2&gt;
+                        &lt;p&gt;هنا محتوى المقال الكامل.&lt;/p&gt;
+                        &lt;footer&gt;نشر في: ١ يناير ٢٠٢٣&lt;/footer&gt;
+                        &lt;/article&gt;
+
+                        &lt;article&gt;
+                        &lt;h3&gt;أخبار اليوم&lt;/h3&gt;
+                        &lt;p&gt;تفاصيل الخبر هنا...&lt;/p&gt;
+                        &lt;/article&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;section&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> قسم في الصفحة - بتقسم بيها
+                        الصفحة لأقسام مختلفة، كل قسم ليه عنوان ومحتوى مرتبط
+                        ببعض
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل قسماً مستقلاً داخل مستند، عادةً ما يحتوي على عنوان
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;section&gt;
+                        &lt;h2&gt;مقدمة&lt;/h2&gt;
+                        &lt;p&gt;هذا هو قسم المقدمة في الصفحة&lt;/p&gt;
+                        &lt;/section&gt;
+
+                        &lt;section&gt;
+                        &lt;h2&gt;الخدمات&lt;/h2&gt;
+                        &lt;p&gt;هنا نعرض خدماتنا المتنوعة&lt;/p&gt;
+                        &lt;/section&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;aside&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> المحتوى الجانبي - جزء من
+                        الصفحة مش مرتبط مباشرة بالمحتوى الرئيسي، زي الإعلانات أو
+                        الروابط الجانبية
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل محتوى غير مرتبط مباشرة بالمحتوى المحيط، مثل الشريط
+                        الجانبي
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;aside&gt;
+                        &lt;h3&gt;مواضيع ذات صلة&lt;/h3&gt;
+                        &lt;ul&gt;
+                        &lt;li&gt;&lt;a href="#"&gt;مقال ١&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#"&gt;مقال ٢&lt;/a&gt;&lt;/li&gt;
+                        &lt;/ul&gt;
+                        &lt;/aside&gt;
+
+                        &lt;aside&gt;
+                        &lt;p&gt;إعلان: اشترك في القائمة البريدية&lt;/p&gt;
+                        &lt;/aside&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;footer&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> تذييل الصفحة - الجزء اللي
+                        بيكون في أسفل الصفحة وعادة بتحط فيه معلومات الاتصال
+                        وحقوق النشر والروابط الثانوية
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل تذييلاً للمستند أو قسم، يحتوي على معلومات مثل حقوق
+                        النشر
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;footer&gt;
+                        &lt;p&gt;حقوق النشر © 2023 موقعي&lt;/p&gt;
+                        &lt;p&gt;البريد الإلكتروني: info@example.com&lt;/p&gt;
+                        &lt;nav&gt;
+                        &lt;a href="#"&gt;سياسة الخصوصية&lt;/a&gt;
+                        &lt;a href="#"&gt;الشروط والأحكام&lt;/a&gt;
+                        &lt;/nav&gt;
+                        &lt;/footer&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;figure&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الحاوية للوسائط - بتستخدم
+                        علشان تحط فيها صورة أو رسمة مع شرحها أو تسميتها
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل محتوى مستقلاً، غالباً ما يكون صورة أو رسم بياني مع
+                        شرح
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;figure&gt;
+                        &lt;img src="chart.jpg" alt="رسم بياني للإحصائيات"&gt;
+                        &lt;figcaption&gt;الشكل ١: إحصائيات المبيعات للربع الأول&lt;/figcaption&gt;
+                        &lt;/figure&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;figcaption&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> شرح الصورة - النص اللي بيشرح
+                        الصورة أو الرسمة اللي داخل حاوية الوسائط
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يعرف تسمية أو شرح لعنصر &lt;figure&gt;
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;figure&gt;
+                        &lt;img src="landscape.jpg" alt="منظر طبيعي"&gt;
+                        &lt;figcaption&gt;منظر طبيعي خلاب في الجبال&lt;/figcaption&gt;
+                        &lt;/figure&gt;
+                        </pre>
+                    </div>
+                </div>
+            </section>
+            <!-- متقدمة وجدولية -->
+            <section id="advanced" class="content-section">
+                <h2><i class="fas fa-table"></i> متقدمة وجدولية <span
+                        class="counter">12</span></h2>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;table&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> الجدول - بتعمل بيها جدول
+                        علشان تعرض بيانات منظمة في صفوف وأعمدة، زي جدول الأسعار
+                        أو المواعيد
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل بيانات جدولية في صفوف وأعمدة
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;table border="1"&gt;
+                        &lt;tr&gt;
+                        &lt;th&gt;الاسم&lt;/th&gt;
+                        &lt;th&gt;العمر&lt;/th&gt;
+                        &lt;th&gt;البلد&lt;/th&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;أحمد&lt;/td&gt;
+                        &lt;td&gt;25&lt;/td&gt;
+                        &lt;td&gt;مصر&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;محمد&lt;/td&gt;
+                        &lt;td&gt;30&lt;/td&gt;
+                        &lt;td&gt;السعودية&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;/table&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;tr&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> صف الجدول - كل سطر في الجدول
+                        بيكون صف، وبيحتوي على خلايا
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل صفاً في جدول
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;table&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;خلية 1&lt;/td&gt;
+                        &lt;td&gt;خلية 2&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;خلية 3&lt;/td&gt;
+                        &lt;td&gt;خلية 4&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;/table&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;td&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> خلية البيانات - كل مربع في
+                        الجدول بيكون خلية، وبتحتوي على البيانات نفسها
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل خلية بيانات في جدول
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;table&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;اسم المنتج&lt;/td&gt;
+                        &lt;td&gt;السعر&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;كتاب&lt;/td&gt;
+                        &lt;td&gt;50 ريال&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;/table&gt;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <div class="tag-name">&lt;th&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> خلية العنوان - خلية في الجدول
+                        بتكون عنوان للعمود أو الصف، وبتظهر بشكل مميز عن خلايا
+                        البيانات العادية
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل خلية عنوان في جدول
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;table&gt;
+                        &lt;tr&gt;
+                        &lt;th&gt;الشهر&lt;/th&gt;
+                        &lt;th&gt;المبيعات&lt;/th&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;يناير&lt;/td&gt;
+                        &lt;td&gt;1000&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;فبراير&lt;/td&gt;
+                        &lt;td&gt;1500&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;/table&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;ul&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> القائمة غير المرقمة - قائمة
+                        بتكون كل عناصرها بنقاط أو دوائر أو مربعات صغيرة
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل قائمة غير مرتبة (نقطية)
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;ul&gt;
+                        &lt;li&gt;عنصر 1&lt;/li&gt;
+                        &lt;li&gt;عنصر 2&lt;/li&gt;
+                        &lt;li&gt;عنصر 3&lt;/li&gt;
+                        &lt;/ul&gt;
+
+                        &lt;ul&gt;
+                        &lt;li&gt;قهوة&lt;/li&gt;
+                        &lt;li&gt;شاي&lt;/li&gt;
+                        &lt;li&gt;حليب&lt;/li&gt;
+                        &lt;/ul&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;ol&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> القائمة المرقمة - قائمة بتكون
+                        كل عناصرها مرقمة بأرقام أو حروف
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل قائمة مرتبة (مرقمة)
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;ol&gt;
+                        &lt;li&gt;خطوة أولى&lt;/li&gt;
+                        &lt;li&gt;خطوة ثانية&lt;/li&gt;
+                        &lt;li&gt;خطوة ثالثة&lt;/li&gt;
+                        &lt;/ol&gt;
+
+                        &lt;ol type="A"&gt;
+                        &lt;li&gt;الخيار الأول&lt;/li&gt;
+                        &lt;li&gt;الخيار الثاني&lt;/li&gt;
+                        &lt;li&gt;الخيار الثالث&lt;/li&gt;
+                        &lt;/ol&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;li&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> عنصر القائمة - كل عنصر فردي
+                        في القائمة المرقمة أو غير المرقمة
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل عنصراً في قائمة
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;ul&gt;
+                        &lt;li&gt;تفاح&lt;/li&gt;
+                        &lt;li&gt;موز&lt;/li&gt;
+                        &lt;li&gt;برتقال&lt;/li&gt;
+                        &lt;/ul&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;dl&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> قائمة الوصف - قائمة بتكون
+                        فيها مصطلح وشرحه، زي قاموس أو قائمة مصطلحات
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل قائمة وصف، تحتوي على مصطلحات وتعريفاتها
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;dl&gt;
+                        &lt;dt&gt;HTML&lt;/dt&gt;
+                        &lt;dd&gt;لغة ترميز النصوص التشعبية&lt;/dd&gt;
+                        &lt;dt&gt;CSS&lt;/dt&gt;
+                        &lt;dd&gt;لغة تنسيق صفحات الويب&lt;/dd&gt;
+                        &lt;dt&gt;JavaScript&lt;/dt&gt;
+                        &lt;dd&gt;لغة برمجة نصية للويب&lt;/dd&gt;
+                        &lt;/dl&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;dt&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> المصطلح في قائمة الوصف -
+                        الكلمة أو المصطلح اللي عايز تشرحه
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل مصطلحاً في قائمة وصف
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;dl&gt;
+                        &lt;dt&gt;المتصفح&lt;/dt&gt;
+                        &lt;dd&gt;برنامج لتصفح الإنترنت&lt;/dd&gt;
+                        &lt;/dl&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;dd&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> شرح المصطلح - الشرح أو
+                        التعريف الخاص بالمصطلح في قائمة الوصف
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يمثل تعريفاً أو وصفاً لمصطلح في قائمة وصف
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;dl&gt;
+                        &lt;dt&gt;السحابة&lt;/dt&gt;
+                        &lt;dd&gt;خدمات حوسبة تستضيف عبر الإنترنت&lt;/dd&gt;
+                        &lt;/dl&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;details&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> التفاصيل القابلة للطي - عنصر
+                        بيخلي جزء من المحتوى يظهر أو يختفي لما تضغط عليه
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يخلق عنصراً يمكن طيه وفرده للتحكم في رؤية المحتوى
+                        الإضافي
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;details&gt;
+                        &lt;summary&gt;عرض المزيد من المعلومات&lt;/summary&gt;
+                        &lt;p&gt;هذه المعلومات الإضافية تظهر فقط عندما تضغط على العنوان&lt;/p&gt;
+                        &lt;p&gt;يمكن أن تحتوي على نصوص أو صور أو أي محتوى آخر&lt;/p&gt;
+                        &lt;/details&gt;
+                        </pre>
+                    </div>
+                </div>
+                <div class="tag-card">
+                    <div class="tag-name">&lt;summary&gt;</div>
+                    <div class="tag-description">
+                        <strong>بالعامية:</strong> عنوان التفاصيل - النص اللي
+                        بيظهر فوق عنصر التفاصيل والقابلة للطي، وعادة بيكون عنوان
+                        أو سؤال
+                    </div>
+                    <div class="tag-usage">
+                        <div class="tag-usage-title"><i
+                                class="fas fa-info-circle"></i> الاستخدام:</div>
+                        يوفر عنواناً أو تسمية لعنصر &lt;details&gt;
+                    </div>
+                    <div dir="ltr" class="tag-example">
+                        <pre>
+                        &lt;details&gt;
+                        &lt;summary&gt;كيفية الاستخدام؟&lt;/summary&gt;
+                        &lt;ol&gt;
+                        &lt;li&gt;سجل الدخول إلى حسابك&lt;/li&gt;
+                        &lt;li&gt;اضغط على زر الإضافة&lt;/li&gt;
+                        &lt;li&gt;أدخل المعلومات المطلوبة&lt;/li&gt;
+                        &lt;/ol&gt;
+                        &lt;/details&gt;
+                        </pre>
+                    </div>
+                </div>
+            </section>
+            <!--  -->
+            <section id="missing" class="content-section">
+            <h2><i class="fas fa-plus-circle"></i> عناصر إضافية مهمة <span class="counter">10</span></h2>
+            
+            <div class="note-box">
+                <div class="note-title"><i class="fas fa-lightbulb"></i> معلومة:</div>
+                هذه العناصر الإضافية مهمة لتطوير صفحات ويب متكاملة ومحسنة لمحركات البحث وإمكانية الوصول.
+            </div>
+            
+            <div class="tag-card">
+                <div class="tag-name">&lt;meta&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> معلومات وصفية عن الصفحة - بتحط بيها معلومات عن الصفحة مش بتظهر للمستخدم، لكن بتقرأها محركات البحث والمتصفحات
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    توفر بيانات وصفية عن مستند HTML، مثل ترميز الأحرف ووصف الصفحة
+                </div>
+                <div dir="ltr" class="tag-example">
+                    <pre>
+                    &lt;!-- ترميز الأحرف --&gt;
+                    &lt;meta charset="UTF-8"&gt;
+                    &lt;!-- عرض الصفحة على الهاتف --&gt;
+                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+                    &lt;!-- وصف الصفحة لمحركات البحث --&gt;
+                    &lt;meta name="description" content="موقع تعليمي للبرمجة"&gt;
+                    &lt;!-- كلمات مفتاحية --&gt;
+                    &lt;meta name="keywords" content="HTML, CSS, JavaScript"&gt;
+                    &lt;!-- مؤلف الصفحة --&gt;
+                    &lt;meta name="author" content="John Doe"&gt;
+                    </pre>
+                </div>
+            </div>
+            <div class="tag-card">
+                <div class="tag-name">&lt;title&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> عنوان الصفحة - النص اللي بيظهر في تبويب المتصفح وفي نتائج البحث
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يعرف عنواناً للمستند، يظهر في شريط عنوان المتصفح وعلامات التبويب
+                </div>
+                <div dir="ltr" class="tag-example">
+                    <pre>
+                    &lt;title&gt; HTML  - تعلم HTML من الصفر&lt;/title&gt;
+                    </pre>
+                </div>
+            </div>
+            <div class="tag-card">
+                <div class="tag-name">&lt;link&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> ربط ملفات خارجية - بتستخدم علشان تربط صفحتك بملفات CSS أو أيقونات أو غيرها
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يحدد علاقة بين المستند الحالي ومورد خارجي، غالباً ما يستخدم لربط أنماط CSS
+                </div>
+                <div dir="ltr" class="tag-example">
+                <pre>
+                &lt;!-- ربط ملف CSS --&gt;
+                &lt;link rel="stylesheet" href="styles.css"&gt;
+                &lt;!-- أيقونة الموقع --&gt;
+                &lt;link rel="icon" href="favicon.ico" type="image/x-icon"&gt;
+                &lt;!-- ربط خطوط الويب --&gt;
+                &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans"&gt;
+                </pre>
+                </div>
+            </div>
+            <div class="tag-card">
+                <div class="tag-name">&lt;style&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> الأنماط الداخلية - بتحط بيها أكواد CSS داخل صفحة HTML نفسها
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يحتوي على معلومات أنماط CSS لتطبيقها على المستند
+                </div>
+                <div dir="ltr" class="tag-example">
+                <pre>
+                &lt;style&gt;
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 0;
+                        padding: 20px;
+                    }
+                    
+                    h1 {
+                        color: #333;
+                        border-bottom: 2px solid #3498db;
+                    }
+                &lt;/style&gt;
+                </pre>
+                </div>
+            </div>
+            <div class="tag-card">
+                <div class="tag-name">&lt;script&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> أكواد JavaScript - بتحط بيها أكواد جافا سكريبت داخل الصفحة أو تربط بيها ملفات خارجية
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يستخدم لتضمين أو الإشارة إلى نص برمجي قابل للتنفيذ (عادة JavaScript)
+                </div>
+                <div dir="ltr" class="tag-example">
+                <pre>
+                &lt;!-- تضمين ملف JavaScript خارجي --&gt;
+                &lt;script src="script.js"&gt;&lt;/script&gt;
+
+                &lt;!-- أكواد JavaScript داخلية --&gt;
+                &lt;script&gt;
+                    document.addEventListener('DOMContentLoaded', function() {
+                        alert('مرحباً! تم تحميل الصفحة');
+                    });
+                &lt;/script&gt;
+
+                &lt;script&gt;
+                    function greetUser(name) {
+                        return 'مرحباً ' + name;
+                    }
+                &lt;/script&gt;
+                </pre>
+                </div>
+            </div>
+            <div class="tag-card">
+                <div class="tag-name">&lt;code&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> الكود البرمجي - بتستخدم علشان تحط أكواد برمجية في النص، وبتظهر بخط مميز عن النص العادي
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يمثل جزءاً من كود كمبيوتر
+                </div>
+                <div dir="ltr" class="tag-example">
+                    <pre>
+                    &lt;p&gt;لتعريف متغير في JavaScript استخدم &lt;code&gt;let&lt;/code&gt; أو &lt;code&gt;const&lt;/code&gt;&lt;/p&gt;
+
+                    &lt;pre&gt;
+                        &lt;code&gt;
+                            function greet() {
+                            console.log("Hello, World!");
+                            }
+                        &lt;/code&gt;
+                    &lt;/pre&gt;
+                    </pre>
+                </div>
+            </div>
+            
+            <div class="tag-card">
+                <div class="tag-name">&lt;pre&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> النص المنسق مسبقاً - بيحافظ على التنسيق الأصلي للنص، زي المسافات والسطور زي ما هي
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يمثل نصاً منسقاً مسبقاً يحتفظ بالمسافات والفواصل
+                </div>
+                <div dir="ltr" class="tag-example">
+                <pre>
+                &lt;pre&gt;
+                هذا نص
+                يحافظ على
+                المسافات   و
+                السطور كما هي
+                &lt;/pre&gt;
+                
+
+                &lt;pre&gt;
+                +------+------+
+                | اسم  | عمر  |
+                +------+------+
+                | أحمد | 25   |
+                | سارة | 30   |
+                +------+------+
+                &lt;/pre&gt;
+                </pre>
+                </div>
+            </div>
+            <div class="tag-card">
+                <div class="tag-name">&lt;del&gt; و &lt;ins&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> النص المحذوف والمضاف - &lt;del&gt; بيظهر النص بخط في الوسط علشان يشير إنه محذوف، و&lt;ins&gt; بيظهر بخط تحتاني علشان يشير إنه مضاف
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    &lt;del&gt; يمثل نصاً محذوفاً، &lt;ins&gt; يمثل نصاً مضافاً
+                </div>
+                <div dir="ltr" class="tag-example">
+                <pre>
+                &lt;p&gt;سعر المنتج: &lt;del&gt;100 ريال&lt;/del&gt;&lt;ins&gt;75 ريال&lt;/ins&gt;&lt;/p&gt;
+
+                &lt;p&gt;الاجتماع سيكون يوم &lt;del&gt;الاثنين&lt;/del&gt;&lt;ins&gt;الثلاثاء&lt;/ins&gt; الساعة 10 صباحاً&lt;/p&gt;
+                </pre>
+                </div>
+            </div>
+            
+            <div class="tag-card">
+                <div class="tag-name">&lt;thead&gt;، &lt;tbody&gt;، &lt;tfoot&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> أقسام الجدول - بتقسم بيها الجدول لرأس وجسم وتذييل علشان التنظيم والتنسيق
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    مجموعات من الصفوف في جدول: الرأس والجسم والتذييل
+                </div>
+                <div dir="ltr" class="tag-example">
+                    <pre>
+                    &lt;table border="1"&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                        &lt;th&gt;الشهر&lt;/th&gt;
+                        &lt;th&gt;المبيعات&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;يناير&lt;/td&gt;
+                        &lt;td&gt;5000&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;فبراير&lt;/td&gt;
+                        &lt;td&gt;6000&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/tbody&gt;
+                    &lt;tfoot&gt;
+                        &lt;tr&gt;
+                        &lt;td&gt;المجموع&lt;/td&gt;
+                        &lt;td&gt;11000&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/tfoot&gt;
+                    &lt;/table&gt;
+                    </pre>
+                </div>
+            </div>
+            
+            <div class="tag-card">
+                <div class="tag-name">&lt;caption&gt;</div>
+                <div class="tag-description">
+                    <strong>بالعامية:</strong> عنوان الجدول - بتحط بيها عنوان أو وصف للجدول علشان يشرح إيه البيانات اللي فيه
+                </div>
+                <div class="tag-usage">
+                    <div class="tag-usage-title"><i class="fas fa-info-circle"></i> الاستخدام:</div>
+                    يحدد عنواناً للجدول
+                </div>
+                <div dir="ltr" class="tag-example">
+                    <Pre>
+                    &lt;table border="1"&gt;
+                    &lt;caption&gt;إحصائيات المبيعات الشهرية&lt;/caption&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;الشهر&lt;/th&gt;
+                        &lt;th&gt;المبيعات&lt;/th&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td&gt;يناير&lt;/td&gt;
+                        &lt;td&gt;5000&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;/table&gt;
+                    </Pre>
+                </div>
+            </div>
+            
+            
+        </section>
+        
+        <footer>
+            <p>جميع المعلومات في هذه الصفحة مبنية على المصادر الرسمية: <a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a> و <a href="https://www.w3schools.com/" target="_blank">W3Schools</a></p>
+            <p>تم التصميم بشكل مبسط وسهل الفهم مع أمثلة عملية لكل عنصر HTML</p>
+            <p>تم تنفيذ الموقع من المختص Eng: <b>فاروق محمد نبيه</b></p>
+        </footer>
+    </div>
+
+        </div>
+
+        <script>
+             // كود JavaScript كما هو مع إضافة تحديث العداد
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث المجموع الكلي
+            const totalTags = document.querySelectorAll('.tag-card').length;
+            const totalElement = document.querySelector('footer p:nth-child(3) strong');
+            if (totalElement) {
+                totalElement.textContent = totalTags;
+            }
+            
+            // باقي الكود كما هو
+        });
+        // تبديل التبويبات
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // إزالة النشاط من جميع التبويبات
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                
+                // إضافة النشاط للتبويب المحدد
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // وظيفة البحث
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const allTagCards = document.querySelectorAll('.tag-card');
+            
+            allTagCards.forEach(card => {
+                const tagName = card.querySelector('.tag-name').textContent.toLowerCase();
+                const tagDescription = card.querySelector('.tag-description').textContent.toLowerCase();
+                const tagExample = card.querySelector('.tag-example').textContent.toLowerCase();
+                
+                if (tagName.includes(searchTerm) || tagDescription.includes(searchTerm) || tagExample.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // إظهار جميع الأقسام عند البحث
+            if (searchTerm) {
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.add('active');
+                });
+            } else {
+                // الرجوع للتبويب النشط
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                document.querySelector('.content-section.active').classList.add('active');
+            }
+        });
+        
+        // تحديث العداد عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                const tagCount = section.querySelectorAll('.tag-card').length;
+                const counter = section.querySelector('.counter');
+                if (counter) {
+                    counter.textContent = tagCount;
+                }
+            });
+            
+            // حساب وإظهار المجموع الكلي
+            //const totalTags = document.querySelectorAll('.tag-card').length;
+            //const totalElement = document.querySelector('footer p:nth-child(3) strong');
+            //if (totalElement) {
+            //    totalElement.textContent =  totalTags;
+            //}
+        });
+    </script>
+    </body>
+</html>
